@@ -1,6 +1,6 @@
 
 
-const Ranks = [
+export const Ranks = [
     "A",
     "K",
     "Q",
@@ -16,7 +16,7 @@ const Ranks = [
     "2"
 ]
 
-const Suits = [
+export const Suits = [
     {
         name: "Hearts",
         symbol: "♥",
