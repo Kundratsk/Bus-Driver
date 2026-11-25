@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./App.css";
 import { createPlayer } from "./models/player";
+import GameBoard from "./components/Game/gameBoard";
 
 function App() {
   const [players, setPlayers] = useState(() => {
@@ -10,6 +11,7 @@ function App() {
     }
     return initialPlayers;
   });
+  function updatePlayerName(id, name) {}
 
   return (
     <div className="min-h-screen w-full flex flex-col items-center justify-center">
@@ -40,9 +42,23 @@ function App() {
           Remove Player
         </button>
 
-        <p className="text-lg font-medium text-gray-300 mt-4 tracking-wide">
-          Players: <span className="text-emerald-400 font-bold">{players}</span>
-        </p>
+        <div>
+          <h3>Players:</h3>
+
+          {players.map((player) => (
+            <input
+              key={player.id}
+              type="text"
+              placeholder="Enter player name"
+              className="border rounded-lg p-2 w-full mt-2"
+              value={player.name}
+              onChange={(e) => updatePlayerName(player.id, e.target.value)}
+            />
+          ))}
+        </div>
+      </div>
+      <div>
+        <GameBoard />
       </div>
     </div>
   );

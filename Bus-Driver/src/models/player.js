@@ -2,7 +2,7 @@ export const createPlayer = (id) => {
   return {
     id: id,
     name: "",
-    cards: [],
+    hand: [],
     driver: false,
     drinks: 0,
   };
