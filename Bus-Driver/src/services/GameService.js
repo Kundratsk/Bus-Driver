@@ -12,3 +12,15 @@ export function createPyramid(shuffledDeck) {
   }
   return pyramid;
 }
+
+export function dealCards(shuffledDeck, players) {
+  while (shuffledDeck.length > 0) {
+    for (const player of players) {
+      if (shuffledDeck.length === 0) {
+        break;
+      }
+      const card = shuffledDeck.pop();
+      player.hand.push(card);
+    }
+  }
+}

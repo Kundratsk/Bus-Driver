@@ -1,21 +1,25 @@
-import { createDeck, shuffleDeck } from "./services/Deck.js";
+import { createDeck, shuffledDeck } from "./services/Deck.js";
 import { Ranks, Suits } from "./models/Card.js";
-
-/*const deck = createDeck(Ranks, Suits);
-
-console.log(deck);
-console.log(deck.length);
-console.log(deck[0]);
-console.log(deck[deck.length - 1]);
-*/
+import { createPyramid, dealCards } from "./services/GameService.js";
 
 const deck = createDeck(Ranks, Suits);
+const shuffled = shuffledDeck(deck);
+const pyramid = createPyramid(shuffled);
 
-const shuffledDeck = shuffleDeck(deck);
+const players = [
+    { name: "Player 1", hand: [] },
+    { name: "Player 2", hand: [] },
+    { name: "Player 3", hand: [] },
+    { name: "Player 4", hand: [] },
+];
 
-console.log("Algne pakk:", deck);
-console.log("Segatud pakk:", shuffledDeck);
+console.log("Püramiidi ridade arv:", pyramid.length);
+console.log("Kaarte enne jagamist:", shuffled.length);
 
-console.log("Algse paki suurus:", deck.length);
-console.log("Segatud paki suurus:", shuffledDeck.length);
+dealCards(shuffled, players);
 
+for (const player of players) {
+    console.log(player.name, player.hand.length);
+}
+
+console.log("Pakis alles:", shuffled.length);
