@@ -17,6 +17,8 @@ function App() {
 
   const [gameStarted, setGameStarted] = useState(false);
 
+  const [pyramid, setPyramid] = useState([]);
+
   function updatePlayerName(id, name) {
     setPlayers(
       players.map((player) => {
@@ -38,8 +40,9 @@ function App() {
     }
     const deck = createDeck(Ranks, Suits);
     const shuffledDeck = shuffleDeck(deck);
-    const pyramid = createPyramid(shuffledDeck);
+    const Newpyramid = createPyramid(shuffledDeck);
     dealCards(shuffledDeck, players);
+    setPyramid(Newpyramid);
     console.log("Game started");
 
     setGameStarted(true);
@@ -64,7 +67,8 @@ function App() {
   return (
     <div className="min-h-screen w-full flex flex-col items-center justify-center">
       {gameStarted ? (
-        <GameBoard />
+        <GameBoard 
+        pyramid={pyramid}/>
       ) : (
         <div className="mb-4  w-96 bg-base-100 shadow-xl items-center justify-center p-6 space-y-4 rounded-lg min-h-screen  ">
           <h1 className="text-4xl font-bold text-green-600">Bus Driver</h1>

@@ -2,7 +2,7 @@ export const createDeck = (Ranks, Suits) => {
   let deck = [];
   for (const suit of Suits) {
     for (const rank of Ranks) {
-      deck.push({ suit: suit, rank: rank });
+      deck.push({ suit: suit, rank: rank, isRevealed: false });
     }
   }
   return deck;
