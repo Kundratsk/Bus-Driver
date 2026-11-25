@@ -63,6 +63,9 @@ function App() {
       alert("Minimum number of players reached.");
     }
   }
+  function revealCard(cardIndex, rowIndex) {
+    
+  }
 
   return (
     <div className="min-h-screen w-full flex flex-col items-center justify-center">
