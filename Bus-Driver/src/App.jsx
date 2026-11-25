@@ -11,7 +11,17 @@ function App() {
     }
     return initialPlayers;
   });
-  function updatePlayerName(id, name) {}
+  function updatePlayerName(id, name) {
+    setPlayers(
+      players.map((player) => {
+        if (player.id === id) {
+          return { ...player, name: name };
+        }
+
+        return player;
+      }),
+    );
+  }
 
   return (
     <div className="min-h-screen w-full flex flex-col items-center justify-center">
@@ -30,7 +40,7 @@ function App() {
           Add Player
         </button>
         <button
-          className="px-6 py-3 rounded-xl bg-emerald-600 text-white font-semibold shadow-lg hover:bg-emerald-500 hover:scale-105 active:scale-95 transition-all duration-200"
+          className=" ml-4 px-6 py-3 rounded-xl bg-emerald-600 text-white font-semibold shadow-lg hover:bg-emerald-500 hover:scale-105 active:scale-95 transition-all duration-200"
           onClick={() => {
             if (players.length > 1) {
               setPlayers(players.slice(0, -1));
@@ -43,7 +53,9 @@ function App() {
         </button>
 
         <div>
-          <h3>Players:</h3>
+          <h2>
+            <strong>Players</strong>:
+          </h2>
 
           {players.map((player) => (
             <input
@@ -55,10 +67,16 @@ function App() {
               onChange={(e) => updatePlayerName(player.id, e.target.value)}
             />
           ))}
+
+          <button
+            className="mt-4 px-6 py-3 rounded-xl bg-emerald-600 text-white font-semibold shadow-lg hover:bg-emerald-500 hover:scale-105 active:scale-95 transition-all duration-200"
+            onClick={() => {
+              // Logic for starting the game
+            }}
+          >
+            Start Game
+          </button>
         </div>
-      </div>
-      <div>
-        <GameBoard />
       </div>
     </div>
   );
