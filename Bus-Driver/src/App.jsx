@@ -7,6 +7,7 @@ import { Ranks, Suits } from "./models/Card";
 import { createPyramid, dealCards } from "./services/GameService";
 
 function App() {
+  // Mängijate nimekiri koos nimede, kaartide ja mänguandmetega.
   const [players, setPlayers] = useState(() => {
     const initialPlayers = [];
     for (let i = 0; i < 1; i++) {
@@ -14,9 +15,12 @@ function App() {
     }
     return initialPlayers;
   });
-
+  // Määrab, kas kuvada mängijate seadistamise menüüd või mänguvälja.
   const [gameStarted, setGameStarted] = useState(false);
 
+  // pyramid - mängu kaardipüramiid, mis sisaldab 5 rida ja kokku 15 kaarti.
+  // setPyramid - uuendab püramiidi olekut ja käivitab kasutajaliidese uuendamise.
+  // Algväärtus on tühi massiiv, sest mäng pole veel alanud.
   const [pyramid, setPyramid] = useState([]);
 
   function updatePlayerName(id, name) {
@@ -64,7 +68,7 @@ function App() {
     }
   }
   function revealCard(cardIndex, rowIndex) {
-    
+    console.log(pyramid[rowIndex][cardIndex]);
   }
 
   return (
@@ -72,6 +76,7 @@ function App() {
       {gameStarted ? (
         <GameBoard 
         pyramid={pyramid}
+        revealCard = {revealCard}
         onBack={() => setGameStarted(false)}
         />
       ) : (

@@ -1,4 +1,4 @@
-function GameBoard({ pyramid, onBack }) {
+function GameBoard({ pyramid, onBack, revealCard }) {
   return (
     <div className="w-full flex flex-col items-center p-6">
       <div className="w-full flex justify-start">
@@ -15,6 +15,7 @@ function GameBoard({ pyramid, onBack }) {
             <div
               key={cardIndex}
               className="w-16 h-24 bg-white border rounded-lg flex items-center justify-center mx-1"
+              onClick={() => revealCard(cardIndex, rowIndex)}
             >
               <span
                 className={`text-xl font-bold ${
