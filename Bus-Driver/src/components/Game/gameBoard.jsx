@@ -1,6 +1,14 @@
-function GameBoard({ pyramid }) {
+function GameBoard({ pyramid, onBack }) {
   return (
-    <div>
+    <div className="w-full flex flex-col items-center p-6">
+      <div className="w-full flex justify-start">
+        <nav>
+          <button onClick={onBack}
+          className='px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700'>
+            Tagasi avalehele
+          </button>
+        </nav>
+      </div>
       {pyramid.map((row, rowIndex) => (
         <div key={rowIndex} className="flex justify-center mb-2">
           {row.map((card, cardIndex) => (
@@ -23,6 +31,7 @@ function GameBoard({ pyramid }) {
           ))}
         </div>
       ))}
+      
     </div>
   );
 }

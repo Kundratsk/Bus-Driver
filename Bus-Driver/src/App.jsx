@@ -71,7 +71,9 @@ function App() {
     <div className="min-h-screen w-full flex flex-col items-center justify-center">
       {gameStarted ? (
         <GameBoard 
-        pyramid={pyramid}/>
+        pyramid={pyramid}
+        onBack={() => setGameStarted(false)}
+        />
       ) : (
         <div className="mb-4  w-96 bg-base-100 shadow-xl items-center justify-center p-6 space-y-4 rounded-lg min-h-screen  ">
           <h1 className="text-4xl font-bold text-green-600">Bus Driver</h1>
