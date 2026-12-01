@@ -10,11 +10,11 @@ function GameBoard({ pyramid, onBack, revealCard }) {
         </nav>
       </div>
       {pyramid.map((row, rowIndex) => (
-        <div key={rowIndex} className="flex justify-center mb-2">
+        <div key={rowIndex} className="flex justify-center mb-2 ">
           {row.map((card, cardIndex) => (
             <div
               key={cardIndex}
-              className="w-16 h-24 bg-white border rounded-lg flex items-center justify-center mx-1"
+              className="w-16 h-24 bg-sky-700 border rounded-lg flex items-center justify-center mx-1 "
               onClick={() => revealCard(cardIndex, rowIndex)}
             >
               <span
@@ -23,7 +23,7 @@ function GameBoard({ pyramid, onBack, revealCard }) {
                     ? card.suit.color === "red"
                       ? "text-red-500"
                       : "text-black"
-                    : "text-gray-400"
+                    : "text-black "
                 }`}
               >
                 {card.isRevealed ? card.rank + card.suit.symbol : "?"}

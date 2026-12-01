@@ -68,11 +68,25 @@ function App() {
     }
   }
   function revealCard(cardIndex, rowIndex) {
-    console.log(pyramid[rowIndex][cardIndex]);
+    const updatedPyramid = pyramid.map((row, r) => {
+      return row.map((card, c) => {
+        if (r === rowIndex && c === cardIndex) {
+          const revealedCard = {
+            ...card,
+            isRevealed: true
+
+            
+          };
+          return revealedCard;
+        }
+        return card;
+      }) 
+    })
+    setPyramid(updatedPyramid);
   }
 
   return (
-    <div className="min-h-screen w-full flex flex-col items-center justify-center">
+    <div className="min-h-screen w-full flex flex-col items-center justify-center ">
       {gameStarted ? (
         <GameBoard 
         pyramid={pyramid}
@@ -84,7 +98,7 @@ function App() {
           <h1 className="text-4xl font-bold text-green-600">Bus Driver</h1>
 
           <button
-            className="px-6 py-3 rounded-xl bg-emerald-600 text-white font-semibold shadow-lg hover:bg-emerald-500 hover:scale-105 active:scale-95 transition-all duration-200"
+            className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full"
             onClick={() => {
               addPlayer();
             }}
@@ -93,7 +107,7 @@ function App() {
           </button>
 
           <button
-            className=" ml-4 px-6 py-3 rounded-xl bg-emerald-600 text-white font-semibold shadow-lg hover:bg-emerald-500 hover:scale-105 active:scale-95 transition-all duration-200"
+            className=" bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full"
             onClick={() => {
               removePlayer();
             }}
@@ -124,7 +138,7 @@ function App() {
             ))}
 
             <button
-              className="mt-4 px-6 py-3 rounded-xl bg-emerald-600 text-white font-semibold shadow-lg hover:bg-emerald-500 hover:scale-105 active:scale-95 transition-all duration-200"
+              className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full"
               onClick={() => {
                 startGame(players);
               }}
