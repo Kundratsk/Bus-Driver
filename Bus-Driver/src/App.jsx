@@ -23,6 +23,8 @@ function App() {
   // Algväärtus on tühi massiiv, sest mäng pole veel alanud.
   const [pyramid, setPyramid] = useState([]);
 
+  const [activeRow, setActiveRow] = useState(4);
+
   function updatePlayerName(id, name) {
     setPlayers(
       players.map((player) => {
@@ -68,6 +70,13 @@ function App() {
     }
   }
   function revealCard(cardIndex, rowIndex) {
+
+    if (rowIndex !== activeRow) {
+      return
+    }
+    const updatedRow = updatedPyramid[activeRow]
+    
+
     const updatedPyramid = pyramid.map((row, r) => {
       return row.map((card, c) => {
         if (r === rowIndex && c === cardIndex) {
@@ -82,6 +91,8 @@ function App() {
         return card;
       }) 
     })
+
+
     setPyramid(updatedPyramid);
   }
 
