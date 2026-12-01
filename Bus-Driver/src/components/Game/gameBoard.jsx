@@ -1,10 +1,12 @@
-function GameBoard({ pyramid, onBack, revealCard }) {
+function GameBoard({ pyramid, onBack, revealCard, players }) {
   return (
     <div className="w-full flex flex-col items-center p-6">
       <div className="w-full flex justify-start">
         <nav>
-          <button onClick={onBack}
-          className='px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700'>
+          <button
+            onClick={onBack}
+            className="px-4 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700"
+          >
             Tagasi avalehele
           </button>
         </nav>
@@ -32,7 +34,23 @@ function GameBoard({ pyramid, onBack, revealCard }) {
           ))}
         </div>
       ))}
-      
+      <div className="flex flex-col items-center mb-4">
+        {players.map((player, index) => (
+          <div key={index} className="flex flex-wrap justify-center gap-2">
+            <strong>{player.name}</strong>
+            <div className="flex flex-row flex-wrap gap-2">
+              {player.hand.map((card, cardIndex) => (
+                <span
+                  key={cardIndex}
+                  className="w-16 h-24 bg-white border rounded-lg flex items-center justify-center text-black"
+                >
+                  {card.rank + card.suit.symbol}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

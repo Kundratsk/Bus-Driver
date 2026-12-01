@@ -70,39 +70,38 @@ function App() {
     }
   }
   function revealCard(cardIndex, rowIndex) {
-
     if (rowIndex !== activeRow) {
-      return
+      return;
     }
-    const updatedRow = updatedPyramid[activeRow]
-    
 
     const updatedPyramid = pyramid.map((row, r) => {
       return row.map((card, c) => {
         if (r === rowIndex && c === cardIndex) {
           const revealedCard = {
             ...card,
-            isRevealed: true
-
-            
+            isRevealed: true,
           };
           return revealedCard;
         }
         return card;
-      }) 
-    })
+      });
+    });
+    const updatedRow = updatedPyramid[activeRow];
 
-
+    if (updatedRow.every((card) => card.isRevealed === true)) {
+      setActiveRow(activeRow - 1);
+    }
     setPyramid(updatedPyramid);
   }
 
   return (
     <div className="min-h-screen w-full flex flex-col items-center justify-center ">
       {gameStarted ? (
-        <GameBoard 
-        pyramid={pyramid}
-        revealCard = {revealCard}
-        onBack={() => setGameStarted(false)}
+        <GameBoard
+          pyramid={pyramid}
+          revealCard={revealCard}
+          onBack={() => setGameStarted(false)}
+          players={players}
         />
       ) : (
         <div className="mb-4  w-96 bg-base-100 shadow-xl items-center justify-center p-6 space-y-4 rounded-lg min-h-screen  ">
