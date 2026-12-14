@@ -43,20 +43,30 @@ function App() {
 
   function startGame(players) {
     for (const player of players) {
-      if (player.name.trim() === "") {
-        alert("Please enter a name for all players.");
-        return;
-      }
+        if (player.name.trim() === "") {
+            alert("Please enter a name for all players.");
+            return;
+        }
     }
+
+    const resetPlayers = players.map((player) => {
+        return { ...player, hand: [] };
+    });
+
     const deck = createDeck(Ranks, Suits);
     const shuffledDeck = shuffleDeck(deck);
     const Newpyramid = createPyramid(shuffledDeck);
-    dealCards(shuffledDeck, players);
-    setPyramid(Newpyramid);
-    console.log("Game started");
 
+    dealCards(shuffledDeck, resetPlayers);
+
+    setPlayers(resetPlayers);
+    setPyramid(Newpyramid);
+    setSelectedCard(null);
+    setActiveRow(Newpyramid.length - 1);
     setGameStarted(true);
-  }
+
+    console.log("Game started");
+}
 
   function addPlayer() {
     if (players.length < 8) {
@@ -74,9 +84,9 @@ function App() {
     }
   }
   function revealCard(cardIndex, rowIndex) {
-    if (rowIndex !== activeRow) {
+    if (rowIndex !== activeRow || pyramid[rowIndex][cardIndex].isRevealed) {
       return;
-    }
+  }
 
     const updatedPyramid = pyramid.map((row, r) => {
       return row.map((card, c) => {
@@ -127,6 +137,7 @@ function App() {
           onBack={() => setGameStarted(false)}
           players={players}
           playCard={playCard}
+          selectedCard={selectedCard}
         />
       ) : (
         <div className="mb-4  w-96 bg-base-100 shadow-xl items-center justify-center p-6 space-y-4 rounded-lg min-h-screen  ">

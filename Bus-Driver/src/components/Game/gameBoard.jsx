@@ -1,4 +1,4 @@
-function GameBoard({ pyramid, onBack, revealCard, players, playCard }) {
+function GameBoard({ pyramid, onBack, revealCard, players, playCard, selectedCard }) {
   return (
     <div className="w-full flex flex-col items-center p-6">
       <div className="w-full flex justify-start">
@@ -16,7 +16,13 @@ function GameBoard({ pyramid, onBack, revealCard, players, playCard }) {
           {row.map((card, cardIndex) => (
             <div
               key={cardIndex}
-              className="w-16 h-24 bg-sky-700 border rounded-lg flex items-center justify-center mx-1 "
+              className={`w-16 h-24 bg-sky-700 border rounded-lg flex items-center justify-center mx-1 relative transition-all duration-300 ${
+                card === selectedCard
+                    ? "scale-125 -translate-y-2 z-10 shadow-xl"
+                    : selectedCard
+                        ? "opacity-50"
+                        : ""
+            }`}
               onClick={() => revealCard(cardIndex, rowIndex)}
             >
               <span
