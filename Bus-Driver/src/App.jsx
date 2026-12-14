@@ -23,6 +23,12 @@ function App() {
   // Algväärtus on tühi massiiv, sest mäng pole veel alanud.
   const [pyramid, setPyramid] = useState([]);
 
+  // activeRow - jälgib, milline püramiidi rida on aktiivne ja millised kaardid on avatud.
+  const [activeRow, setActiveRow] = useState(4);
+
+  // selectedCard - hoiab meeles, milline kaart on kasutaja poolt valitud, et hiljem teha toiminguid selle kaardiga.
+  const [selectedCard, setSelectedCard] = useState(null);
+
   function updatePlayerName(id, name) {
     setPlayers(
       players.map((player) => {
@@ -68,23 +74,66 @@ function App() {
     }
   }
   function revealCard(cardIndex, rowIndex) {
-    console.log(pyramid[rowIndex][cardIndex]);
+    if (rowIndex !== activeRow) {
+      return;
+    }
+
+    const updatedPyramid = pyramid.map((row, r) => {
+      return row.map((card, c) => {
+        if (r === rowIndex && c === cardIndex) {
+          const revealedCard = {
+            ...card,
+            isRevealed: true,
+          };
+          return revealedCard;
+        }
+        return card;
+      });
+    });
+    const updatedRow = updatedPyramid[activeRow];
+
+    if (updatedRow.every((card) => card.isRevealed === true)) {
+      setActiveRow(activeRow - 1);
+    }
+    setSelectedCard(updatedPyramid[rowIndex][cardIndex]);
+    setPyramid(updatedPyramid);
+  }
+
+  function playCard(playerIndex, cardIndex) {
+    if (selectedCard === null) {
+      alert("Please select a card from the pyramid first.");
+      return;
+    }
+    const playedCard = players[playerIndex].hand[cardIndex];
+
+    if (playedCard.rank === selectedCard.rank) {
+      const updatedHand = players[playerIndex].hand.filter(card => card !== playedCard);
+      const updatedPlayers = players.map((player, index) => {
+        if (index === playerIndex) {
+          return { ...player, hand: updatedHand };
+        }
+        return player;
+      });
+      setPlayers(updatedPlayers);
+    }
   }
 
   return (
-    <div className="min-h-screen w-full flex flex-col items-center justify-center">
+    <div className="min-h-screen w-full flex flex-col items-center justify-center ">
       {gameStarted ? (
-        <GameBoard 
-        pyramid={pyramid}
-        revealCard = {revealCard}
-        onBack={() => setGameStarted(false)}
+        <GameBoard
+          pyramid={pyramid}
+          revealCard={revealCard}
+          onBack={() => setGameStarted(false)}
+          players={players}
+          playCard={playCard}
         />
       ) : (
         <div className="mb-4  w-96 bg-base-100 shadow-xl items-center justify-center p-6 space-y-4 rounded-lg min-h-screen  ">
           <h1 className="text-4xl font-bold text-green-600">Bus Driver</h1>
 
           <button
-            className="px-6 py-3 rounded-xl bg-emerald-600 text-white font-semibold shadow-lg hover:bg-emerald-500 hover:scale-105 active:scale-95 transition-all duration-200"
+            className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full"
             onClick={() => {
               addPlayer();
             }}
@@ -93,7 +142,7 @@ function App() {
           </button>
 
           <button
-            className=" ml-4 px-6 py-3 rounded-xl bg-emerald-600 text-white font-semibold shadow-lg hover:bg-emerald-500 hover:scale-105 active:scale-95 transition-all duration-200"
+            className=" bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full"
             onClick={() => {
               removePlayer();
             }}
@@ -124,7 +173,7 @@ function App() {
             ))}
 
             <button
-              className="mt-4 px-6 py-3 rounded-xl bg-emerald-600 text-white font-semibold shadow-lg hover:bg-emerald-500 hover:scale-105 active:scale-95 transition-all duration-200"
+              className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full"
               onClick={() => {
                 startGame(players);
               }}
